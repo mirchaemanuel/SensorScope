@@ -6,6 +6,10 @@ SensorScope reads raw sensor data from the MacBook's built-in IMU (Inertial Meas
 
 ![macOS](https://img.shields.io/badge/macOS-14.0+-blue) ![Swift](https://img.shields.io/badge/Swift-5.9+-orange) ![Apple Silicon](https://img.shields.io/badge/Apple%20Silicon-required-green)
 
+<p align="center">
+  <img src="assets/screenshot.png" alt="SensorScope Screenshot" width="800">
+</p>
+
 ## Features
 
 - **Attitude Indicator** — Flight instrument-style artificial horizon with pitch ladder, roll scale, and heading readout
