@@ -16,15 +16,15 @@ struct Gyroscope3DView: NSViewRepresentable {
     func updateNSView(_ scnView: SCNView, context: Context) {
         let node = context.coordinator.laptopNode
         // Sensor → SceneKit mapping:
-        // Sensor roll  (tilt left/right)    → SceneKit X (camera faces from +Z)
-        // Sensor yaw   (rotate flat)        → SceneKit Y
-        // Sensor pitch (tilt forward/back)  → SceneKit Z
+        // Sensor pitch (tilt forward/back)  → SceneKit X (rotation around left-right axis)
+        // Sensor yaw   (rotate flat)        → SceneKit Y (rotation around vertical axis)
+        // Sensor roll  (tilt left/right)    → SceneKit Z (rotation around forward-back axis)
         SCNTransaction.begin()
         SCNTransaction.animationDuration = 0.05
         node.eulerAngles = SCNVector3(
-            Float(-attitude.roll),
+            Float(-attitude.pitch),
             Float(-attitude.yaw),
-            Float(-attitude.pitch)
+            Float(-attitude.roll)
         )
         SCNTransaction.commit()
     }

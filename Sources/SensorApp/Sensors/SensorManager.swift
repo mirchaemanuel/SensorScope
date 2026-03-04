@@ -112,9 +112,10 @@ final class SensorManager: ObservableObject {
 
     private func updateAttitudeFromAccel() {
         let a = rawAccel
-        // Z is negative when flat (gravity → -Z), negate to get 0° when flat
-        let accelPitch = atan2(a.x, sqrt(a.y * a.y + a.z * a.z))
-        let accelRoll = atan2(-a.y, -a.z)
+        // Pitch = forward/back tilt (rotation around X axis), derived from Y acceleration
+        // Roll = left/right tilt (rotation around Y axis), derived from X acceleration
+        let accelPitch = atan2(a.y, -a.z)
+        let accelRoll = atan2(a.x, sqrt(a.y * a.y + a.z * a.z))
 
         // Complementary filter: trust accelerometer for pitch/roll
         attitude.pitch = complementaryAlpha * attitude.pitch + (1 - complementaryAlpha) * accelPitch

@@ -24,7 +24,7 @@ struct AttitudeIndicatorView: View {
             context.clip(to: clipCircle)
 
             // Rotate for roll
-            let rollAngle = Angle(radians: -attitude.roll)
+            let rollAngle = Angle(radians: attitude.roll)
             var rotated = context
             rotated.translateBy(x: center.x, y: center.y)
             rotated.rotate(by: rollAngle)
